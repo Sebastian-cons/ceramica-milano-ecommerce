@@ -1,8 +1,8 @@
 // Al abrir index.html como archivo local, la página funciona en modo visual; la API solo responde al iniciar el backend Flask.
 window.MILA_PERU_CONFIG = window.MILA_PERU_CONFIG || {
-  catalogEndpoint: "/api/catalog",
+  catalogEndpoint: "https://ceramica-milano-api-37462974860.us-central1.run.app/api/catalog",
   quoteEndpoint: "",
-  purchaseEndpoint: "/api/purchase"
+  purchaseEndpoint: "https://ceramica-milano-api-37462974860.us-central1.run.app/api/purchases"
 };
 
 const fallbackProducts = [
@@ -323,12 +323,14 @@ const purchaseFeedback = document.querySelector("#purchase-feedback");
 function updatePurchaseTotal(adjustMinimum = false) {
   if (!activeProduct) return;
   const min = activePriceType === "wholesale" ? activeProduct.prices.wholesaleMin : 1;
+  const max = activePriceType === "wholesale" ? 10000 : activeProduct.prices.wholesaleMin - 1;
   purchaseQuantity.min = String(min);
+  purchaseQuantity.max = String(max);
   const count = Number(purchaseQuantity.value);
-  if (adjustMinimum && (!Number.isInteger(count) || count < min)) purchaseQuantity.value = String(min);
+  if (adjustMinimum && (!Number.isInteger(count) || count < min || count > max)) purchaseQuantity.value = String(min);
   const current = Number(purchaseQuantity.value);
-  const valid = Number.isInteger(current) && current >= min && current <= 500;
-  document.querySelector("#purchase-min-hint").textContent = `Cantidad mínima: ${min} ${min === 1 ? "unidad" : "unidades"}. Máximo por compra: 500.`;
+  const valid = Number.isInteger(current) && current >= min && current <= max;
+  document.querySelector("#purchase-min-hint").textContent = `Cantidad mínima: ${min} ${min === 1 ? "unidad" : "unidades"}. Máximo por compra: ${max}.`;
   document.querySelector("#purchase-total").textContent = valid
     ? currency.format(current * activeProduct.prices[activePriceType]) : "Cantidad no válida";
   purchaseButton.disabled = !valid;
@@ -359,10 +361,11 @@ purchaseButton.addEventListener("click", async () => {
     return;
   }
   const data = {
-    product_id: activeProduct.sku,
+    productId: activeProduct.sku,
     quantity: Number(purchaseQuantity.value),
-    price_type: activePriceType,
-    payment_method: purchaseMethod.value
+    customerName: "Comprador de prueba",
+    customerEmail: "simulacion@example.com",
+    paymentMethod: purchaseMethod.value
   };
   purchaseButton.disabled = true;
   purchaseFeedback.textContent = "Registrando transacción simulada…";
@@ -374,7 +377,7 @@ purchaseButton.addEventListener("click", async () => {
     });
     const result = await response.json();
     if (!response.ok || !result.ok) throw new Error(result.message || "La API no confirmó el registro.");
-    purchaseFeedback.textContent = `Registrada en BigQuery: ${result.transaction_id} · ejecución ${result.test_run_id} · ${currency.format(result.total_amount)}. No se ha realizado ningún pago.`;
+    purchaseFeedback.textContent = `Registrada en BigQuery: ${result.orderId} · ejecución ${result.testRunId} · ${currency.format(result.total)}. No se ha realizado ningún pago.`;
     showToast("Compra simulada registrada en BigQuery");
   } catch (error) {
     purchaseFeedback.textContent = `No se confirmó el registro: ${error.message}`;

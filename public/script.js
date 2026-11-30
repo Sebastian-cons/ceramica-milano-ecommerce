@@ -1,4 +1,4 @@
-// Reemplaza estos valores con los endpoints de tu API para BigQuery.
+// Al abrir index.html como archivo local, la página funciona en modo visual; la API solo responde al iniciar el backend Flask.
 window.MILA_PERU_CONFIG = window.MILA_PERU_CONFIG || {
   catalogEndpoint: "/api/catalog",
   quoteEndpoint: "",
@@ -11,48 +11,48 @@ const fallbackProducts = [
     sku: "CMP-UR-VEL-01", imageIndex: 0,
     description: "Urinario suspendido de perfil ligero, creado para baños contemporáneos de alto tránsito y fácil mantenimiento.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Marfil", hex: "#ddd4c6" }, { name: "Grafito mate", hex: "#444541" }],
-    features: ["Cerámica vitrificada", "Descarga de bajo consumo", "Fijación oculta", "52 × 34 × 30 cm"],
-    prices: { retail: 459, wholesale: 369, wholesaleMin: 6 }
+    features: ["Acabado cerámico", "Diseño de descarga referencial", "Fijación oculta", "52 × 34 × 30 cm"],
+    prices: { retail: 289, wholesale: 239, wholesaleMin: 6 }
   },
   {
-    id: 2, name: "Linea", category: "urinarios", label: "Urinario compacto", badge: "Profesional",
+    id: 2, name: "Línea", category: "urinarios", label: "Urinario compacto", badge: "Profesional",
     sku: "CMP-UR-LIN-02", imageIndex: 1,
     description: "Una pieza compacta de geometría suave, pensada para optimizar el espacio sin sacrificar presencia ni comodidad.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Arena", hex: "#c8b8a2" }, { name: "Negro satinado", hex: "#292a28" }],
-    features: ["Cerámica de alta densidad", "Sifón integrado", "Limpieza rápida", "49 × 32 × 29 cm"],
-    prices: { retail: 389, wholesale: 315, wholesaleMin: 6 }
+    features: ["Acabado cerámico", "Sifón integrado", "Limpieza rápida", "49 × 32 × 29 cm"],
+    prices: { retail: 249, wholesale: 205, wholesaleMin: 6 }
   },
   {
-    id: 3, name: "Sfera", category: "lavaderos", label: "Lavadero sobreponer", badge: "Favorito",
+    id: 3, name: "Sfera", category: "lavaderos", label: "Lavatorio de sobreponer", badge: "Favorito",
     sku: "CMP-LV-SFE-03", imageIndex: 2,
-    description: "Lavadero circular de sobreponer con borde fino y profundidad confortable. Un volumen limpio para espacios serenos.",
+    description: "Lavatorio circular de sobreponer con borde fino y profundidad confortable. Un volumen limpio para espacios serenos.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Blanco mate", hex: "#e9e6de" }, { name: "Terracota", hex: "#a86d53" }],
     features: ["Borde ultrafino", "Sin rebosadero", "Desagüe estándar", "Ø 40 × 14 cm"],
-    prices: { retail: 329, wholesale: 259, wholesaleMin: 8 }
+    prices: { retail: 199, wholesale: 159, wholesaleMin: 8 }
   },
   {
-    id: 4, name: "Arco", category: "lavaderos", label: "Lavadero de encimera", badge: "Colección 26",
+    id: 4, name: "Arco", category: "lavaderos", label: "Lavatorio de encimera", badge: "Colección 26",
     sku: "CMP-LV-ARC-04", imageIndex: 3,
-    description: "Lavadero ovalado de gran amplitud, con curvas continuas que aportan ligereza a encimeras residenciales y hoteleras.",
+    description: "Lavatorio ovalado de gran amplitud, con curvas continuas que aportan ligereza a encimeras residenciales y hoteleras.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Marfil", hex: "#ddd4c6" }, { name: "Verde salvia", hex: "#899181" }],
-    features: ["Formato ovalado", "Esmalte antibacteriano", "Instalación sobre encimera", "58 × 38 × 15 cm"],
-    prices: { retail: 379, wholesale: 299, wholesaleMin: 8 }
+    features: ["Formato ovalado", "Acabado esmaltado", "Instalación sobre encimera", "58 × 38 × 15 cm"],
+    prices: { retail: 279, wholesale: 225, wholesaleMin: 8 }
   },
   {
     id: 5, name: "Garda", category: "accesorios", label: "Set de baño · 3 piezas", badge: "Esencial",
     sku: "CMP-AC-GAR-05", imageIndex: 4,
     description: "Set coordinado de dosificador, vaso y bandeja en cerámica esmaltada para completar el baño con una misma línea visual.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Arena", hex: "#c8b8a2" }, { name: "Grafito", hex: "#4b4c48" }],
-    features: ["3 piezas coordinadas", "Bomba de acero inoxidable", "Base antideslizante", "Fácil limpieza"],
-    prices: { retail: 189, wholesale: 139, wholesaleMin: 12 }
+    features: ["3 piezas coordinadas", "Dosificador con bomba metálica", "Base antideslizante", "Fácil limpieza"],
+    prices: { retail: 109, wholesale: 85, wholesaleMin: 12 }
   },
   {
     id: 6, name: "Como", category: "accesorios", label: "Dosificador cerámico", badge: "Nuevo",
     sku: "CMP-AC-COM-06", imageIndex: 5,
-    description: "Dosificador de líneas sencillas con vaso complementario. Detalles funcionales con el acabado de la colección MIla Peru.",
+    description: "Dosificador de líneas sencillas con vaso complementario. Detalles funcionales con el acabado de la colección Cerámica Milano.",
     colors: [{ name: "Blanco brillo", hex: "#f5f3ec" }, { name: "Rosa arcilla", hex: "#bc8f7d" }, { name: "Negro satinado", hex: "#292a28" }],
-    features: ["Capacidad de 350 ml", "Bomba metálica", "Cerámica vitrificada", "Dosificador + vaso"],
-    prices: { retail: 89, wholesale: 62, wholesaleMin: 18 }
+    features: ["Capacidad de 350 ml", "Bomba metálica", "Acabado cerámico", "Dosificador + vaso"],
+    prices: { retail: 59, wholesale: 45, wholesaleMin: 18 }
   }
 ];
 
@@ -86,7 +86,7 @@ function spriteStyle(product) {
 }
 
 function categoryName(category) {
-  return ({ urinarios: "Urinarios", lavaderos: "Lavaderos", accesorios: "Accesorios de baño" })[category] || category;
+  return ({ urinarios: "Urinarios", lavaderos: "Lavatorios", accesorios: "Accesorios de baño" })[category] || category;
 }
 
 function normalizeRemoteProducts(remoteProducts) {
@@ -115,7 +115,9 @@ function renderProducts(filter = "todos") {
           <span class="product-badge">${escapeHtml(product.badge)}</span>
         </div>
         <div class="product-meta">
-          <div><p>${escapeHtml(product.label)}</p><h3>${escapeHtml(product.name)}</h3></div>
+          <div><p>${escapeHtml(product.label)}</p><h3>${escapeHtml(product.name)}</h3>
+          <div class="card-prices"><span>Minorista ${currency.format(product.prices.retail)}</span>
+          <strong>Mayorista ${currency.format(product.prices.wholesale)}</strong><small>desde ${product.prices.wholesaleMin} unidades</small></div></div>
           <span class="product-arrow" aria-hidden="true">↗</span>
         </div>
       </button>
@@ -160,6 +162,7 @@ function setGalleryView(view) {
 function updatePrice() {
   if (!activeProduct) return;
   document.querySelector("#dialog-price").textContent = currency.format(activeProduct.prices[activePriceType]);
+  updatePurchaseTotal(true);
   document.querySelector("#price-label").textContent = activePriceType === "retail" ? "Precio por menor" : "Precio por mayor";
   priceOptions.forEach(option => {
     const isActive = option.dataset.price === activePriceType;
@@ -168,29 +171,11 @@ function updatePrice() {
   });
 }
 
-function effectivePriceForQuantity(quantity) {
-  if (!activeProduct) return 0;
-  return quantity >= activeProduct.prices.wholesaleMin ? activeProduct.prices.wholesale : activeProduct.prices.retail;
-}
-
-function updatePurchaseSummary() {
-  if (!activeProduct) return;
-  const quantityInput = document.querySelector("#purchase-quantity");
-  const quantity = Math.max(1, Number(quantityInput.value) || 1);
-  const wholesale = quantity >= activeProduct.prices.wholesaleMin;
-  activePriceType = wholesale ? "wholesale" : "retail";
-  updatePrice();
-  document.querySelector("#purchase-total").textContent = currency.format(effectivePriceForQuantity(quantity) * quantity);
-}
-
 function openProduct(productId) {
   activeProduct = products.find(product => String(product.id) === String(productId));
   if (!activeProduct) return;
   activePriceType = "retail";
   selectedColor = activeProduct.colors[0]?.name || "";
-  document.querySelector("#purchase-quantity").value = 1;
-  document.querySelector("#purchase-result").hidden = true;
-  document.querySelector("#purchase-result").innerHTML = "";
 
   document.querySelector("#dialog-category").textContent = activeProduct.label;
   document.querySelector("#dialog-product-name").textContent = activeProduct.name;
@@ -210,8 +195,10 @@ function openProduct(productId) {
   document.querySelector("#feature-list").innerHTML = activeProduct.features.map(feature => `<li>${escapeHtml(feature)}</li>`).join("");
 
   setGalleryView(0);
+  document.querySelector("#purchase-quantity").value = 1;
+  document.querySelector("#purchase-method").value = "CARD_SIMULATED";
+  document.querySelector("#purchase-feedback").textContent = "";
   updatePrice();
-  updatePurchaseSummary();
   dialog.showModal();
   document.body.classList.add("dialog-open");
 }
@@ -252,67 +239,9 @@ document.querySelector("#color-options").addEventListener("click", event => {
 });
 
 priceOptions.forEach(option => option.addEventListener("click", () => {
-  if (!activeProduct) return;
-  const quantity = Math.max(1, Number(document.querySelector("#purchase-quantity").value) || 1);
-  if (option.dataset.price === "wholesale" && quantity < activeProduct.prices.wholesaleMin) {
-    document.querySelector("#purchase-quantity").value = activeProduct.prices.wholesaleMin;
-  }
-  updatePurchaseSummary();
+  activePriceType = option.dataset.price;
+  updatePrice();
 }));
-
-document.querySelector("#purchase-quantity").addEventListener("input", updatePurchaseSummary);
-
-document.querySelector("#dialog-buy").addEventListener("click", async () => {
-  if (!activeProduct) return;
-  const name = document.querySelector("#purchase-name").value.trim();
-  const email = document.querySelector("#purchase-email").value.trim();
-  const quantity = Math.max(1, Number(document.querySelector("#purchase-quantity").value) || 1);
-  const result = document.querySelector("#purchase-result");
-  const button = document.querySelector("#dialog-buy");
-
-  if (!name || !email) {
-    result.hidden = false;
-    result.innerHTML = "<strong>Faltan datos.</strong><br>Ingresa el nombre y correo del cliente.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = quantity >= 10000 ? "Procesando compra masiva…" : "Procesando compra…";
-  result.hidden = false;
-  result.innerHTML = "Enviando la compra a BigQuery…";
-
-  try {
-    const response = await fetch(window.MILA_PERU_CONFIG.purchaseEndpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        customerName: name,
-        customerEmail: email,
-        productId: activeProduct.id,
-        color: selectedColor,
-        quantity,
-        paymentMethod: "SIMULATED_WEB"
-      })
-    });
-    const data = await response.json();
-    if (!response.ok && response.status !== 207) throw new Error(data.message || "No se pudo registrar la compra");
-
-    result.innerHTML = `
-      <strong>${data.status === "SUCCESS" ? "Compra registrada correctamente" : "Compra registrada con observaciones"}</strong>
-      <span>Orden: ${escapeHtml(data.orderId)}</span>
-      <span>Registros exitosos: ${data.successfulRecords}</span>
-      <span>Registros fallidos: ${data.failedRecords}</span>
-      <span>Tiempo: ${(data.durationMs / 1000).toFixed(2)} s</span>
-      <span>Rendimiento: ${data.throughputRps} reg/s</span>
-      <span>Total: ${currency.format(data.total)}</span>`;
-    showToast(`Compra ${data.orderId} registrada en BigQuery`);
-  } catch (error) {
-    result.innerHTML = `<strong>No se pudo completar la compra.</strong><br>${escapeHtml(error.message)}`;
-  } finally {
-    button.disabled = false;
-    button.innerHTML = 'Comprar ahora <span aria-hidden="true">→</span>';
-  }
-});
 
 document.querySelector("#dialog-quote").addEventListener("click", () => {
   if (!activeProduct) return;
@@ -359,10 +288,12 @@ form.addEventListener("submit", async event => {
       window.dispatchEvent(new CustomEvent("milaperu:quote-request", { detail: payload }));
       await new Promise(resolve => setTimeout(resolve, 650));
     }
-    formStatus.textContent = "Gracias. Recibimos tu solicitud y te contactaremos muy pronto.";
+    formStatus.textContent = window.MILA_PERU_CONFIG.quoteEndpoint
+      ? "Solicitud enviada al servicio configurado."
+      : "Formulario de demostración: no se ha enviado una solicitud comercial.";
     form.reset();
   } catch (error) {
-    formStatus.textContent = "No pudimos enviar tu solicitud. Escríbenos a contacto@ceramicamilaperu.pe.";
+    formStatus.textContent = "No se pudo procesar el formulario. No se ha enviado ninguna solicitud.";
   } finally {
     submitButton.disabled = false;
     submitButton.firstChild.textContent = "Solicitar asesoría ";
@@ -380,3 +311,77 @@ function showToast(message) {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 loadCatalog();
+
+
+// Compra simulada: el cliente calcula el total para mostrarlo, pero el backend
+// vuelve a validar producto, modalidad, cantidad y precio antes de guardar.
+const purchaseQuantity = document.querySelector("#purchase-quantity");
+const purchaseMethod = document.querySelector("#purchase-method");
+const purchaseButton = document.querySelector("#simulate-purchase");
+const purchaseFeedback = document.querySelector("#purchase-feedback");
+
+function updatePurchaseTotal(adjustMinimum = false) {
+  if (!activeProduct) return;
+  const min = activePriceType === "wholesale" ? activeProduct.prices.wholesaleMin : 1;
+  const max = activePriceType === "wholesale" ? 10000 : activeProduct.prices.wholesaleMin - 1;
+  purchaseQuantity.min = String(min);
+  purchaseQuantity.max = String(max);
+  const count = Number(purchaseQuantity.value);
+  if (adjustMinimum && (!Number.isInteger(count) || count < min || count > max)) purchaseQuantity.value = String(min);
+  const current = Number(purchaseQuantity.value);
+  const valid = Number.isInteger(current) && current >= min && current <= max;
+  document.querySelector("#purchase-min-hint").textContent = `Cantidad mínima: ${min} ${min === 1 ? "unidad" : "unidades"}. Máximo por compra: ${max}.`;
+  document.querySelector("#purchase-total").textContent = valid
+    ? currency.format(current * activeProduct.prices[activePriceType]) : "Cantidad no válida";
+  purchaseButton.disabled = !valid;
+}
+
+purchaseQuantity.addEventListener("input", () => updatePurchaseTotal(false));
+priceOptions.forEach(option => option.addEventListener("click", () => {
+  purchaseFeedback.textContent = "";
+  updatePurchaseTotal(true);
+}));
+
+purchaseButton.addEventListener("click", async () => {
+  if (!activeProduct) return;
+  updatePurchaseTotal(false);
+  if (purchaseButton.disabled) return;
+  if (location.protocol === "file:") {
+    purchaseFeedback.textContent = "Vista local: abre la página desde el backend para registrar datos en BigQuery. No se ha guardado ninguna transacción.";
+    return;
+  }
+  const endpoint = window.MILA_PERU_CONFIG.purchaseEndpoint;
+  if (!endpoint) {
+    purchaseFeedback.textContent = "No hay una API de compras configurada. No se ha guardado ninguna transacción.";
+    return;
+  }
+  const token = document.querySelector("#demo-token").value.trim();
+  if (!token) {
+    purchaseFeedback.textContent = "Ingresa la clave de la demo configurada al desplegar el backend. No se ha registrado ninguna compra.";
+    return;
+  }
+  const data = {
+    productId: activeProduct.sku,
+    quantity: Number(purchaseQuantity.value),
+    customerName: "Comprador de prueba",
+    customerEmail: "simulacion@example.com",
+    paymentMethod: purchaseMethod.value
+  };
+  purchaseButton.disabled = true;
+  purchaseFeedback.textContent = "Registrando transacción simulada…";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Demo-Token": token },
+      body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) throw new Error(result.message || "La API no confirmó el registro.");
+    purchaseFeedback.textContent = `Registrada en BigQuery: ${result.orderId} · ejecución ${result.testRunId} · ${currency.format(result.total)}. No se ha realizado ningún pago.`;
+    showToast("Compra simulada registrada en BigQuery");
+  } catch (error) {
+    purchaseFeedback.textContent = `No se confirmó el registro: ${error.message}`;
+  } finally {
+    updatePurchaseTotal(false);
+  }
+});

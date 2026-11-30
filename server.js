@@ -8,6 +8,46 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const PUBLIC = path.join(__dirname, 'public');
 
+
+// Seguridad de la API - Ceramica Milano
+app.use('/api', (req, res, next) => {
+    const allowedOrigin = 'https://sebastian-cons.github.io';
+
+    if (req.headers.origin === allowedOrigin) {
+        res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Demo-Token');
+        res.setHeader('Vary', 'Origin');
+    }
+
+    if (req.method === 'OPTIONS') {
+        return res.sendStatus(204);
+    }
+
+    if (req.method === 'GET' && req.path === '/catalog') {
+        return next();
+    }
+
+    const token = process.env.DEMO_TOKEN;
+    const provided = req.get('X-Demo-Token');
+
+    if (!token) {
+        return res.status(503).json({
+            ok: false,
+            message: 'API pendiente de configuracion'
+        });
+    }
+
+    if (provided !== token) {
+        return res.status(401).json({
+            ok: false,
+            message: 'Acceso no autorizado'
+        });
+    }
+
+    next();
+});
+
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(PUBLIC));
 
@@ -22,18 +62,18 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
-app.post('/api/purchases', async (req, res) => {
+app.post(['/api/purchases', '/api/purchase'], async (req, res) => {
   const started = Date.now();
   const body = req.body || {};
-  const product = products.find(p => String(p.id) === String(body.productId));
+  const product = products.find(p => (String(p.id) === String(body.productId) || String(p.sku) === String(body.productId)));
   const quantity = Number(body.quantity);
   const customerName = String(body.customerName || '').trim();
   const customerEmail = String(body.customerEmail || '').trim();
   const selectedColor = String(body.color || '').trim();
 
   if (!product) return res.status(400).json({ ok: false, message: 'Producto inválido.' });
-  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 50000) {
-    return res.status(400).json({ ok: false, message: 'La cantidad debe estar entre 1 y 50,000.' });
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10000) {
+    return res.status(400).json({ ok: false, message: 'La cantidad debe estar entre 1 y 10,000.' });
   }
   if (!customerName || !customerEmail) {
     return res.status(400).json({ ok: false, message: 'Ingresa nombre y correo del cliente.' });
@@ -51,6 +91,8 @@ app.post('/api/purchases', async (req, res) => {
   let failed = 0;
   let batchNumber = 0;
   const errors = [];
+  const batchDurationsMs = [];
+  let unconfirmed = 0;
 
   try {
     for (let offset = 0; offset < quantity; offset += batchSize) {
@@ -80,17 +122,41 @@ app.post('/api/purchases', async (req, res) => {
           batch_number: batchNumber,
           created_at: createdAt,
           processed_at: new Date().toISOString(),
-          response_time_ms: 0,
+          response_time_ms: null,
           error_code: null,
           error_message: null
         };
       });
 
       try {
-        await insertRows('TRANSACTIONS', rows);
+        const insertionStarted = performance.now();
+        try {
+          await insertRows('TRANSACTIONS', rows);
+        } finally {
+          batchDurationsMs.push(
+            Math.round(performance.now() - insertionStarted)
+          );
+        }
         successful += size;
       } catch (error) {
-        failed += size;
+        const failedIds = new Set(
+          (Array.isArray(error.errors) ? error.errors : [])
+            .map(item => item.row?.transaction_id)
+            .filter(Boolean)
+        );
+
+        const validIds = new Set(rows.map(row => row.transaction_id));
+
+        if (
+          error.name === 'PartialFailureError' &&
+          failedIds.size > 0 &&
+          error.errors.every(item => validIds.has(item.row?.transaction_id))
+        ) {
+          failed += failedIds.size;
+          successful += size - failedIds.size;
+        } else {
+          unconfirmed += size;
+        }
         errors.push({ batchNumber, error });
       }
 
@@ -105,9 +171,9 @@ app.post('/api/purchases', async (req, res) => {
         successful_records: successful,
         failed_records: failed,
         throughput_rps: elapsed > 0 ? Number((processed / (elapsed / 1000)).toFixed(2)) : 0,
-        average_response_ms: Date.now() - batchStarted,
-        maximum_response_ms: Date.now() - batchStarted,
-        minimum_response_ms: Date.now() - batchStarted,
+        average_response_ms: batchDurationsMs.at(-1),
+        maximum_response_ms: batchDurationsMs.at(-1),
+        minimum_response_ms: batchDurationsMs.at(-1),
         batch_number: batchNumber,
         active_requests: 1,
         created_at: new Date().toISOString()
@@ -137,7 +203,7 @@ app.post('/api/purchases', async (req, res) => {
     const durationMs = finished - started;
     const processed = successful + failed;
     const throughput = durationMs > 0 ? processed / (durationMs / 1000) : 0;
-    const status = failed === 0 ? 'SUCCESS' : (successful > 0 ? 'COMPLETED_WITH_ERRORS' : 'FAILED');
+    const status = unconfirmed > 0 ? 'UNCONFIRMED' : failed === 0 ? 'SUCCESS' : (successful > 0 ? 'COMPLETED_WITH_ERRORS' : 'FAILED');
 
     await insertRows('LOAD_TEST_RUNS', [{
       test_run_id: testRunId,
@@ -151,16 +217,16 @@ app.post('/api/purchases', async (req, res) => {
       finished_at: new Date(finished).toISOString(),
       duration_ms: durationMs,
       throughput_rps: Number(throughput.toFixed(2)),
-      average_response_ms: Number((durationMs / Math.max(1, batchNumber)).toFixed(2)),
-      maximum_response_ms: durationMs,
-      minimum_response_ms: 0,
+      average_response_ms: batchDurationsMs.length ? Number((batchDurationsMs.reduce((a, b) => a + b, 0) / batchDurationsMs.length).toFixed(2)) : null,
+      maximum_response_ms: batchDurationsMs.length ? Math.max(...batchDurationsMs) : null,
+      minimum_response_ms: batchDurationsMs.length ? Math.min(...batchDurationsMs) : null,
       status,
-      notes: `Compra ${isWholesale ? 'por mayor' : 'por menor'} desde la web. Producto: ${product.name}. Color: ${selectedColor || 'No especificado'}.`,
+      notes: `Compra ${isWholesale ? 'por mayor' : 'por menor'} desde la web. Producto: ${product.name}. Color: ${selectedColor || 'No especificado'}. Registros sin confirmar: ${unconfirmed}.`,
       created_at: new Date().toISOString()
     }]);
 
-    res.status(failed === 0 ? 201 : 207).json({
-      ok: failed === 0,
+    res.status(failed === 0 && unconfirmed === 0 ? 201 : 207).json({
+      ok: failed === 0 && unconfirmed === 0,
       orderId,
       testRunId,
       purchaseType: isWholesale ? 'wholesale' : 'retail',
@@ -170,6 +236,7 @@ app.post('/api/purchases', async (req, res) => {
       total: Number((unitPrice * quantity).toFixed(2)),
       successfulRecords: successful,
       failedRecords: failed,
+      unconfirmedRecords: unconfirmed,
       durationMs,
       throughputRps: Number(throughput.toFixed(2)),
       status
