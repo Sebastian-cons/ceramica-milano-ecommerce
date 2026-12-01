@@ -28,6 +28,18 @@ app.use('/api', (req, res, next) => {
         return next();
     }
 
+    
+    // MILANO COMPRA DIRECTA
+    if (
+      process.env.ALLOW_DIRECT_PURCHASES === '1' &&
+      req.method === 'POST' &&
+      ['/purchase', '/purchases'].includes(req.path) &&
+      !req.get('X-Demo-Token')
+    ) {
+      req.milanoDirectPurchase = true;
+      return next();
+    }
+
     const token = process.env.DEMO_TOKEN;
     const provided = req.get('X-Demo-Token');
 
@@ -62,6 +74,9 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+let directPurchaseRequests = 0;
+let directPurchaseUnits = 0;
+
 app.post(['/api/purchases', '/api/purchase'], async (req, res) => {
   const started = Date.now();
   const body = req.body || {};
@@ -77,6 +92,22 @@ app.post(['/api/purchases', '/api/purchase'], async (req, res) => {
   }
   if (!customerName || !customerEmail) {
     return res.status(400).json({ ok: false, message: 'Ingresa nombre y correo del cliente.' });
+  }
+
+  
+  if (req.milanoDirectPurchase) {
+    if (
+      directPurchaseRequests >= 30 ||
+      directPurchaseUnits + quantity > 10000
+    ) {
+      return res.status(429).json({
+        ok: false,
+        message: 'Limite de compras de la demo alcanzado.'
+      });
+    }
+
+    directPurchaseRequests++;
+    directPurchaseUnits += quantity;
   }
 
   const isWholesale = quantity >= product.prices.wholesaleMin;
@@ -246,6 +277,9 @@ app.post(['/api/purchases', '/api/purchase'], async (req, res) => {
     res.status(500).json({ ok: false, message: error.message || 'Error interno procesando la compra.' });
   }
 });
+
+require("./server/admin-runs")(app);
+require("./server/admin-sales")(app);
 
 app.use((_req, res) => {res.sendFile(path.join(PUBLIC, 'index.html'));});
 

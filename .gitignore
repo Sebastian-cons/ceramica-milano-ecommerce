@@ -8,3 +8,13 @@ node_modules/
 *.key
 *service-account*.json
 *credentials*.json
+
+# Credenciales y archivos privados
+.env
+.env.*
+node_modules/
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+admin.env

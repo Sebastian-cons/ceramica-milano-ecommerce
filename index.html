@@ -111,17 +111,15 @@
     <section class="quality section" id="calidad" aria-labelledby="quality-title">
       <div class="shell quality-grid">
         <div class="quality-visual" aria-label="Detalle de una pieza de Cerámica Milano">
-          <div class="ceramic-form">
-            <span>Cerámica Milano</span>
-          </div>
+          <img class="milano-quality-photo" src="assets/productos/producto-2.png" alt="Lavatorio Sfera de Ceramica Milano" loading="lazy">
           <div class="material-card">
             <span class="material-dot"></span>
-            <p><strong>Acabado cerámico de referencia</strong><br>Diseño ilustrativo; consultar la ficha técnica de un producto real.</p>
+            <p><strong>SFERA | ACABADO CERÁMICO</strong><br>Lavatorio circular de nuestro catálogo referencial.</p>
           </div>
         </div>
         <div class="quality-copy">
           <p class="section-kicker light">Hecho para durar</p>
-          <h2 id="quality-title">Precisión en cada<br><em>curva y detalle.</em></h2>
+          <h2 id="quality-title">Precisión en cada <em>curva y detalle.</em></h2>
           <p>El catálogo presenta ejemplos de acabados y características habituales de productos cerámicos. Las especificaciones son referenciales y no sustituyen una ficha técnica del fabricante.</p>
           <dl class="metrics">
             <div><dt>01</dt><dd>Diseño funcional</dd></div>
@@ -139,20 +137,20 @@
           <p class="section-kicker">Inspiración de diseño</p>
           <h2 id="projects-title">Espacios que hablan<br><em>por sí mismos</em></h2>
         </div>
-        <p>Escenarios ilustrativos de espacios residenciales, hoteleros y corporativos. No representan proyectos realizados.</p>
+        <p>Piezas de referencia para espacios residenciales, hoteleros y corporativos. No representan proyectos realizados.</p>
       </div>
 
       <div class="project-strip">
         <article class="project-card project-a">
-          <div class="project-art"><span class="arch arch-one"></span><span class="basin basin-one"></span></div>
+          <div class="project-art"><img src="assets/ambientes/casa-arena-v2.jpg" alt="Baño residencial de referencia" loading="lazy"></div>
           <div><p>Concepto residencial</p><h3>Casa Arena</h3></div>
         </article>
         <article class="project-card project-b">
-          <div class="project-art"><span class="panel"></span><span class="basin basin-two"></span></div>
+          <div class="project-art"><img src="assets/ambientes/hotel-bruma-v2.jpg" alt="Baño hotelero de referencia" loading="lazy"></div>
           <div><p>Concepto hotelero</p><h3>Hotel Bruma</h3></div>
         </article>
         <article class="project-card project-c">
-          <div class="project-art"><span class="arch arch-two"></span><span class="basin basin-three"></span></div>
+          <div class="project-art"><img src="assets/ambientes/oficinas-nesso-v2.jpg" alt="Baño corporativo de referencia" loading="lazy"></div>
           <div><p>Concepto corporativo</p><h3>Oficinas Nesso</h3></div>
         </article>
       </div>
@@ -274,7 +272,7 @@
             <label class="purchase-label" for="purchase-quantity">Cantidad
               <input id="purchase-quantity" type="number" min="1" max="10000" value="1" step="1" inputmode="numeric">
             </label>
-            <label class="purchase-label" for="purchase-method">Método simulado
+            <label class="purchase-label" for="purchase-method" hidden>Método simulado
               <select id="purchase-method">
                 <option value="CARD_SIMULATED">Tarjeta (simulada)</option>
                 <option value="PAYPAL_SIMULATED">PayPal (simulado)</option>
@@ -282,12 +280,10 @@
               </select>
             </label>
           </div>
-          <label class="purchase-label demo-token-label" for="demo-token">Clave de acceso a la demo
-            <input id="demo-token" type="password" autocomplete="off" placeholder="Clave configurada en el backend">
-          </label>
+          
           <p class="purchase-min-hint" id="purchase-min-hint">Cantidad mínima: 1 unidad.</p>
           <div class="purchase-total"><span>Total simulado</span><strong id="purchase-total">S/ 0.00</strong></div>
-          <button class="button button-dark purchase-button" id="simulate-purchase" type="button">Registrar compra simulada <span aria-hidden="true">→</span></button>
+          <button class="button button-dark purchase-button" id="simulate-purchase" type="button">Finalizar compra <span aria-hidden="true">→</span></button>
           <p class="purchase-feedback" id="purchase-feedback" role="status" aria-live="polite"></p>
           <p class="purchase-disclaimer">No se solicitan datos bancarios, no hay cobros reales y no se procesan pagos.</p>
         </div>
